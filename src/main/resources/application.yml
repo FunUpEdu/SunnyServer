@@ -1,0 +1,60 @@
+server:
+  port: 10420
+
+spring:
+  application:
+    name: SunnyServer
+  datasource:
+    url: jdbc:mysql://localhost:3306/sunny_yd?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: your_db_username
+    password: your_db_password
+  security:
+    user:
+      name: sunnyserver
+      password: your_security_password
+
+  ai:
+    zhipuai:
+      api-key: your_zhipuai_api_key
+      chat:
+        options:
+          model: glm-4-flashx
+          temperature: 0.7
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: fun.upedu.jhc.SunnyServer
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  basic:
+    enable: true
+    username: admin
+    password: 123456
+wx:
+  mp:
+    useRedis: false
+    redisConfig:
+      host: 127.0.0.1
+      port: 6379
+    configs:
+      - appId: your_wechat_appid # 第一个公众号的appid
+        secret: your_wechat_secret # 公众号的appsecret
+        token: your_wechat_token
+        aesKey: your_wechat_aes_key
+    webUrl: http://yuedong-site.diviner.fun
+    salt : your_wechat_salt
